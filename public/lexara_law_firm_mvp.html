@@ -47,6 +47,9 @@
   /* HERO */
   .hero{background:var(--navy);padding:6rem 2rem;text-align:center;position:relative;overflow:hidden}
   .hero::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,#0D1B2A 0%,#1A2F44 100%);opacity:.9}
+  .hero.home-hero{min-height:680px;display:flex;align-items:center;text-align:left;background-image:linear-gradient(90deg,rgba(13,27,42,.94) 0%,rgba(13,27,42,.68) 48%,rgba(13,27,42,.18) 100%),url('https://lh3.googleusercontent.com/aida-public/AB6AXuDEL0w8MiCsL6AVxbja5dAGgnEqllYwT8RYwF83COiYmWT8WNu-ZcYxiRyFoby_Zwf8GqvD60G5-I4TLFYdXk7OYF062Iw_lhHJl21DOcgJ4nI438pE_DufacJZkxMjrVEqbUBIm3xzgkTRvcLAkSV_ThKtAqjSHuZZiixfnDMM9OPBMK_BfLvwkBRjLCifjaDCXV6Cap_yxxk5AGIcWPDOreAuf1_X2Xv8J66uPV-2cRWPtlPlQvBjf5rnAAQ03VH2sBkSC4rOrvSK');background-size:cover;background-position:center}
+  .hero.home-hero::before{display:none}
+  .hero.home-hero .hero-content{max-width:680px;margin:0 auto 0 max(2rem,calc((100vw - 1000px)/2))}
   .hero-content{position:relative;z-index:1;max-width:700px;margin:0 auto}
   .hero-tag{color:var(--gold);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:1.2rem}
   .hero h1{font-family:'Playfair Display',serif;font-size:3.2rem;color:#fff;line-height:1.15;margin-bottom:1.2rem}
@@ -56,6 +59,47 @@
   .btn-primary:hover{opacity:.85}
   .btn-outline{background:transparent;color:#fff;padding:.75rem 2rem;border:1.5px solid rgba(255,255,255,.3);border-radius:4px;font-size:.9rem;cursor:pointer;margin:.4rem;transition:all .2s}
   .btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+
+  /* FOUNDER FEATURE */
+  .founder-feature{background:var(--navy);color:#fff;padding:5rem 2rem;position:relative;overflow:hidden}
+  .founder-feature::before{content:'';position:absolute;top:0;right:0;width:35%;height:100%;background:rgba(201,168,76,.06)}
+  .founder-inner{position:relative;z-index:1;max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+  .founder-photo-wrap{position:relative}
+  .founder-photo{aspect-ratio:4/5;overflow:hidden;border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 40px rgba(0,0,0,.28)}
+  .founder-photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(1.08) contrast(1.05)}
+  .founder-photo-wrap::after{content:'';position:absolute;left:-1.5rem;bottom:-1.5rem;width:11rem;height:11rem;border-left:3px solid rgba(201,168,76,.45);border-bottom:3px solid rgba(201,168,76,.45)}
+  .founder-copy h2{font-family:'Playfair Display',serif;font-size:2.6rem;line-height:1.15;margin:1rem 0 1.5rem}
+  .founder-copy h2 em{font-style:italic;color:var(--gold);font-weight:400}
+  .founder-quote{border-left:2px solid var(--gold);padding-left:1.4rem;color:rgba(255,255,255,.9);font-family:'Playfair Display',serif;font-style:italic;font-size:1.3rem;line-height:1.65;margin-bottom:1.5rem}
+  .founder-bio{color:rgba(255,255,255,.68);line-height:1.8;font-size:.95rem}
+  .founder-signature{display:flex;align-items:center;gap:1rem;margin-top:2rem;color:var(--gold);font-family:'Playfair Display',serif;font-size:1.35rem;font-style:italic}
+  .founder-signature::before{content:'';width:4rem;height:1px;background:var(--gold)}
+  .home-portal-cta{background:var(--cream);padding:5rem 2rem;text-align:center;position:relative;overflow:hidden;border-top:1px solid var(--border)}
+  .home-portal-cta::before{content:'';position:absolute;inset:0;opacity:.035;background-image:radial-gradient(var(--navy) 1px,transparent 1px);background-size:40px 40px}
+  .home-portal-cta > *{position:relative;z-index:1}
+  .home-portal-cta h2{font-family:'Playfair Display',serif;color:var(--navy);font-size:2rem;margin-bottom:.8rem}
+  .home-portal-cta p:first-child{color:var(--gold);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:.8rem}
+  .home-portal-cta p:nth-child(3){color:var(--text-muted);font-size:.95rem;margin:0 auto 1.5rem;max-width:560px;line-height:1.7}
+  .home-portal-cta .btn-primary{background:var(--navy);color:#fff}
+  .home-portal-cta .btn-primary:hover{background:var(--gold);color:var(--navy);opacity:1}
+
+  /* PRACTICE PAGE FEATURE */
+  .practice-list{display:flex;flex-direction:column;gap:1.5rem}
+  .practice-feature-card{background:var(--white);border:1px solid var(--border);border-top:4px solid var(--gold);border-radius:8px;padding:2rem;display:grid;grid-template-columns:70px 1fr 180px;gap:1.75rem;align-items:start;transition:transform .25s,box-shadow .25s}
+  .practice-feature-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.09)}
+  .practice-feature-icon{background:var(--navy);border-radius:8px;height:64px;width:64px;display:flex;align-items:center;justify-content:center;font-size:2rem}
+  .practice-feature-card h3{font-family:'Playfair Display',serif;color:var(--navy);margin-bottom:.55rem;font-size:1.25rem}
+  .practice-feature-card p{color:var(--text-muted);line-height:1.7;font-size:.9rem}
+  .practice-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
+  .practice-tags span{background:var(--cream);border:1px solid var(--border);padding:.25rem .65rem;border-radius:20px;font-size:.72rem;color:rgba(13,27,42,.72);font-weight:700}
+  .practice-counsel{border-left:1px solid var(--border);padding-left:1.5rem;text-align:center}
+  .practice-counsel img{width:80px;height:80px;border-radius:50%;object-fit:cover;border:2px solid rgba(201,168,76,.35);display:block;margin:0 auto .75rem}
+  .practice-counsel strong{display:block;color:var(--navy);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em}
+  .practice-counsel span{display:block;color:var(--gold);font-size:.68rem;text-transform:uppercase;font-weight:700;margin-top:.25rem}
+  .practice-quote{margin:4rem auto 0;padding-top:3rem;border-top:1px solid var(--border);display:grid;grid-template-columns:120px 1fr;gap:2rem;align-items:center}
+  .practice-quote-mark{width:96px;height:96px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--gold);font-family:'Playfair Display',serif;font-size:4rem;line-height:1;background:var(--white)}
+  .practice-quote h3{font-family:'Playfair Display',serif;color:var(--navy);font-size:1.65rem;font-style:italic;line-height:1.45;margin-bottom:.8rem}
+  .practice-quote p{color:var(--gold);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
 
   /* STATS BAR */
   .stats-bar{display:grid;grid-template-columns:repeat(4,1fr);background:var(--white);border-bottom:3px solid var(--gold)}
@@ -173,6 +217,20 @@
     .portal-main{padding:1.5rem}
     .portal-header{flex-direction:column;align-items:flex-start;gap:1rem}
   }
+  @media(max-width:760px){
+    .hero.home-hero{min-height:620px;padding:4.5rem 1.5rem;text-align:center;background-position:center}
+    .hero.home-hero .hero-content{margin:0 auto}
+    .founder-inner{grid-template-columns:1fr;gap:2rem}
+    .founder-feature{padding:4rem 1.5rem}
+    .founder-copy h2{font-size:2rem}
+    .founder-photo-wrap::after{display:none}
+    .practice-feature-card{grid-template-columns:1fr;padding:1.5rem;text-align:center}
+    .practice-feature-icon{margin:0 auto}
+    .practice-tags{justify-content:center}
+    .practice-counsel{border-left:none;border-top:1px solid var(--border);padding-left:0;padding-top:1.25rem}
+    .practice-quote{grid-template-columns:1fr;text-align:center}
+    .practice-quote-mark{margin:0 auto}
+  }
 </style>
 </head>
 <body>
@@ -198,7 +256,7 @@
 
 <!-- HOME PAGE -->
 <div class="page active" id="page-home">
-  <div class="hero">
+  <div class="hero home-hero">
     <div class="hero-content">
       <p class="hero-tag">Established 2001 · Lusaka, Zambia</p>
       <h1>Justice Is Not Just <em>Our Work</em> — It's Our Promise</h1>
@@ -226,10 +284,26 @@
       <div class="card"><div class="card-icon">📋</div><h3>Civil Litigation</h3><p>Property disputes, debt recovery, negligence claims and injunctions.</p></div>
     </div>
   </div>
-  <div style="background:var(--navy);padding:3rem 2rem;text-align:center">
-    <p style="color:var(--gold);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:.8rem">CLIENT PORTAL</p>
-    <h2 style="font-family:'Playfair Display',serif;color:#fff;font-size:1.8rem;margin-bottom:.8rem">Manage Your Case Online</h2>
-    <p style="color:#9BB;font-size:.9rem;margin-bottom:1.5rem;max-width:500px;margin-left:auto;margin-right:auto">Track your case status, view court dates, access documents and communicate with your attorney — all in one secure place.</p>
+  <div class="founder-feature">
+    <div class="founder-inner">
+      <div class="founder-photo-wrap">
+        <div class="founder-photo">
+          <img alt="Senior legal partner seated in a quiet library office" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXFUhzC0pROpsHZSGbSZ55BdXmoj-SYZ9iJzzXD2Oo_Rv87SC_wllqrjYe6YVHJ0wVP2UxOnnI57KN0sC08FfIbGVaf_n6zseSApzROWKO6IE4WyQEgtB2E8jvOW_DFpkHGfcJNXLepHiFoehy_rDjatr0OgWsCgZThrG_paSJbXsOdDlQwxFeeKVfRU8L-kImO8MMJ8BKRCW9ugbfw9eNTi3yoiMqjpulRgdl9FpDdv9dP5PeCmaLh4Nttp-_lkaWmlOlV1S0BH7s">
+        </div>
+      </div>
+      <div class="founder-copy">
+        <p class="section-tag">Founder &amp; Lead Counsel</p>
+        <h2>The <em>Authority</em> Behind the Counsel</h2>
+        <p class="founder-quote">"True legal counsel is not just about the law&mdash;it is about the enduring legacy of the person behind it. At Heritage &amp; Counsel, we treat every case as a piece of history in the making."</p>
+        <p class="founder-bio">Our senior counsel brings decades of courtroom discipline, private advisory experience, and measured judgment to every matter. Clients rely on the firm for clear strategy, discretion, and steady advocacy when the stakes are personal.</p>
+        <div class="founder-signature">Julian V. Heritage, Esq.</div>
+      </div>
+    </div>
+  </div>
+  <div class="home-portal-cta">
+    <p>CLIENT PORTAL</p>
+    <h2>Manage Your Case Online</h2>
+    <p>Track your case status, view court dates, access documents and communicate with your attorney — all in one secure place.</p>
     <button class="btn-primary" onclick="goTo('login')">ACCESS PORTAL</button>
   </div>
   <footer><strong>Ubuntu Law &amp; Associates</strong> · Plot 4512, mitender road, Lusaka · +260 211 234 567 · &copy; 2025</footer>
@@ -284,22 +358,33 @@
     </div>
   </div>
   <div class="section">
-    <div style="display:flex;flex-direction:column;gap:1.5rem">
-      <div style="background:var(--white);border:1px solid var(--border);border-radius:8px;padding:2rem;display:grid;grid-template-columns:80px 1fr;gap:1.5rem;align-items:start">
-        <div style="background:var(--navy);border-radius:8px;height:70px;display:flex;align-items:center;justify-content:center;font-size:2rem">⚖️</div>
-        <div><h3 style="font-family:'Playfair Display',serif;color:var(--navy);margin-bottom:.5rem">Criminal Law</h3><p style="color:var(--text-muted);line-height:1.7;font-size:.9rem">From bail applications to High Court trials, our criminal defence team is on call 24/7. We handle murder, fraud, cybercrime, drug offences, and all summary matters. Our track record includes over 340 acquittals in the past decade.</p><div style="margin-top:1rem;display:flex;flex-wrap:wrap;gap:.4rem"><span style="background:var(--cream);border:1px solid var(--border);padding:.2rem .6rem;border-radius:20px;font-size:.75rem">Bail Applications</span><span style="background:var(--cream);border:1px solid var(--border);padding:.2rem .6rem;border-radius:20px;font-size:.75rem">Criminal Defence</span><span style="background:var(--cream);border:1px solid var(--border);padding:.2rem .6rem;border-radius:20px;font-size:.75rem">Appeals</span><span style="background:var(--cream);border:1px solid var(--border);padding:.2rem .6rem;border-radius:20px;font-size:.75rem">Fraud & White Collar</span></div></div>
+    <div class="practice-list">
+      <div class="practice-feature-card">
+        <div class="practice-feature-icon">⚖️</div>
+        <div><h3>Criminal Law</h3><p>From bail applications to High Court trials, our criminal defence team is on call 24/7. We handle murder, fraud, cybercrime, drug offences, and all summary matters. Our track record includes over 340 acquittals in the past decade.</p><div class="practice-tags"><span>Bail Applications</span><span>Criminal Defence</span><span>Appeals</span><span>Fraud &amp; White Collar</span></div></div>
+        <div class="practice-counsel"><img alt="Criminal law lead counsel" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-yKYoF9-L5rdraLdE2IV8qojuKjpKYRM8_ZlMWERf0R91gWMNJYTP0x2FLyLy9n0xktsAlYSC7-KiLNI1zbwcLDEMmZFPo6Kc_AJRmN6ckoOgsCQ6W9AEHnpq5g4iaaT3_2FoE-pj4ZuEf7300sCWLhsq3oizU8K4dZbISLtGPJW-fGChLbVrvgC4ZsPiHr9tnTi8PDsB_vK9aOhc7lcR4xnY8fiyhS21L9B2jEQjrqZVxDK3pdXN10YElvsHqFm87TsYzqlVYkJd"><strong>Eleanor Ubuntu Law</strong><span>Lead Counsel</span></div>
       </div>
-      <div style="background:var(--white);border:1px solid var(--border);border-radius:8px;padding:2rem;display:grid;grid-template-columns:80px 1fr;gap:1.5rem;align-items:start">
-        <div style="background:var(--navy);border-radius:8px;height:70px;display:flex;align-items:center;justify-content:center;font-size:2rem">🏢</div>
-        <div><h3 style="font-family:'Playfair Display',serif;color:var(--navy);margin-bottom:.5rem">Corporate & Commercial Law</h3><p style="color:var(--text-muted);line-height:1.7;font-size:.9rem">We advise listed and private companies on mergers, acquisitions, joint ventures, regulatory compliance and shareholder disputes. Our corporate team has closed deals totalling over K2.4 billion in the past five years.</p><div style="margin-top:1rem;display:flex;flex-wrap:wrap;gap:.4rem"><span style="background:var(--cream);border:1px solid var(--border);padding:.2rem .6rem;border-radius:20px;font-size:.75rem">M&A</span><span style="background:var(--cream);border:1px solid var(--border);padding:.2rem .6rem;border-radius:20px;font-size:.75rem">Contracts</span><span style="background:var(--cream);border:1px solid var(--border);padding:.2rem .6rem;border-radius:20px;font-size:.75rem">Company Formation</span><span style="background:var(--cream);border:1px solid var(--border);padding:.2rem .6rem;border-radius:20px;font-size:.75rem">Regulatory</span></div></div>
+      <div class="practice-feature-card">
+        <div class="practice-feature-icon">🏢</div>
+        <div><h3>Corporate &amp; Commercial Law</h3><p>We advise listed and private companies on mergers, acquisitions, joint ventures, regulatory compliance and shareholder disputes. Our corporate team has closed deals totalling over K2.4 billion in the past five years.</p><div class="practice-tags"><span>M&amp;A</span><span>Contracts</span><span>Company Formation</span><span>Regulatory</span></div></div>
+        <div class="practice-counsel"><img alt="Corporate law senior partner" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3pOGe_YWSacauMzXYlWLMnU1vrM4N9onsiWdgWwalRcGXP0Us4GK_n6oz6jmtS5uJYwfJeWanrW_nuf1u6-yZr9MArez03o2odo3mKrXx49nw_KTKJ9BSVMXRe-sqqE_bL1QlvFJ3grVzDO8Hmdm0DRLVQhj5eT64ETL6uoVTnjl9nzQDMpN_EgsNInr8NUmKquKtW03_5IlMeZST285K2pf2crcX5I9OPaaOVU8uEPLlqYvcdEEtQrZau7TV-PUdkrjfKpLNSLCH"><strong>David Mwale</strong><span>Senior Partner</span></div>
       </div>
-      <div style="background:var(--white);border:1px solid var(--border);border-radius:8px;padding:2rem;display:grid;grid-template-columns:80px 1fr;gap:1.5rem;align-items:start">
-        <div style="background:var(--navy);border-radius:8px;height:70px;display:flex;align-items:center;justify-content:center;font-size:2rem">👨‍👩‍👧</div>
-        <div><h3 style="font-family:'Playfair Display',serif;color:var(--navy);margin-bottom:.5rem">Family Law</h3><p style="color:var(--text-muted);line-height:1.7;font-size:.9rem">Sensitive and compassionate handling of divorce, custody, maintenance, adoption and inheritance matters. We prioritise mediation-first approaches to minimise conflict and protect children's best interests.</p><div style="margin-top:1rem;display:flex;flex-wrap:wrap;gap:.4rem"><span style="background:var(--cream);border:1px solid var(--border);padding:.2rem .6rem;border-radius:20px;font-size:.75rem">Divorce</span><span style="background:var(--cream);border:1px solid var(--border);padding:.2rem .6rem;border-radius:20px;font-size:.75rem">Child Custody</span><span style="background:var(--cream);border:1px solid var(--border);padding:.2rem .6rem;border-radius:20px;font-size:.75rem">Maintenance</span><span style="background:var(--cream);border:1px solid var(--border);padding:.2rem .6rem;border-radius:20px;font-size:.75rem">Adoption</span></div></div>
+      <div class="practice-feature-card">
+        <div class="practice-feature-icon">👨‍👩‍👧</div>
+        <div><h3>Family Law</h3><p>Sensitive and compassionate handling of divorce, custody, maintenance, adoption and inheritance matters. We prioritise mediation-first approaches to minimise conflict and protect children's best interests.</p><div class="practice-tags"><span>Divorce</span><span>Child Custody</span><span>Maintenance</span><span>Adoption</span></div></div>
+        <div class="practice-counsel"><img alt="Family law senior counsel" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDh5-ct9XL-8UCofOkXMThwQlWr04MED1rXpJiIKeIhqA_6vqgVAG6XDs-PwtpXeZzeKZ3M1Ppte1mojUoDcaZ5OzDpXPTabIFaFfAnpwrAA4bbOE_coB3hafk3BzLFnSuzaLDGOSvLn-Wi5z03XoAhOLVGbs4i5e11fuCO0UNCViJiTD2tNxqIWN7FkBUdANToMvovSe6EagWlMGvHsXkyOCNyAhQ-SMAx61ySF13xIKKrD0yWwIv0hhZYZZJf3kg-QB6av6OeUG67"><strong>Grace Tembo</strong><span>Senior Counsel</span></div>
       </div>
-      <div style="background:var(--white);border:1px solid var(--border);border-radius:8px;padding:2rem;display:grid;grid-template-columns:80px 1fr;gap:1.5rem;align-items:start">
-        <div style="background:var(--navy);border-radius:8px;height:70px;display:flex;align-items:center;justify-content:center;font-size:2rem">📋</div>
-        <div><h3 style="font-family:'Playfair Display',serif;color:var(--navy);margin-bottom:.5rem">Civil Litigation</h3><p style="color:var(--text-muted);line-height:1.7;font-size:.9rem">We pursue and defend civil claims in the Magistrates Court and High Court. Our litigators are skilled in property disputes, debt recovery, defamation, professional negligence and injunctive relief.</p><div style="margin-top:1rem;display:flex;flex-wrap:wrap;gap:.4rem"><span style="background:var(--cream);border:1px solid var(--border);padding:.2rem .6rem;border-radius:20px;font-size:.75rem">Property Disputes</span><span style="background:var(--cream);border:1px solid var(--border);padding:.2rem .6rem;border-radius:20px;font-size:.75rem">Debt Recovery</span><span style="background:var(--cream);border:1px solid var(--border);padding:.2rem .6rem;border-radius:20px;font-size:.75rem">Injunctions</span><span style="background:var(--cream);border:1px solid var(--border);padding:.2rem .6rem;border-radius:20px;font-size:.75rem">Negligence</span></div></div>
+      <div class="practice-feature-card">
+        <div class="practice-feature-icon">📋</div>
+        <div><h3>Civil Litigation</h3><p>We pursue and defend civil claims in the Magistrates Court and High Court. Our litigators are skilled in property disputes, debt recovery, defamation, professional negligence and injunctive relief.</p><div class="practice-tags"><span>Property Disputes</span><span>Debt Recovery</span><span>Injunctions</span><span>Negligence</span></div></div>
+        <div class="practice-counsel"><img alt="Civil litigation lead attorney" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJRcTcoM-TI8Tt31saepiF4a2SAoL-nKt1LcH6Y-i6hv_aMbCkoORRCfqVfhiTS-ey0mQaV__TvZqGzfB5CKS6IOQgfBkthiDPRb2x4ToiycAtDcGzdrmuz2KeMRcE0_AqK2bD5y4QghZuJq8znm_GIExX-Fh83hc-vlIyJP4l0sL7e9X5bJ_HcAqCtW7XmMXVmirHYa6Py0UBHKFFmj3WmhsnNWdc8tch8dDGCTMqO857c_PHzyf6zWBLM6MVJkYWROMaXQPRFYHX"><strong>James Chirwa</strong><span>Lead Litigator</span></div>
+      </div>
+    </div>
+    <div class="practice-quote">
+      <div class="practice-quote-mark">&ldquo;</div>
+      <div>
+        <h3>Discretion is the cornerstone of our practice. We don't just solve legal problems; we safeguard reputations.</h3>
+        <p>Arthur P. Heritage &mdash; Senior Partner</p>
       </div>
     </div>
   </div>
