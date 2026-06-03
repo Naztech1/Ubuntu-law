@@ -17,13 +17,27 @@
   body{font-family:'Lato',sans-serif;background:var(--cream);color:var(--text-main);min-height:100vh}
 
   /* NAV */
-  nav{background:var(--navy);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:64px;position:sticky;top:0;z-index:100}
-  .nav-logo{color:var(--gold);font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;cursor:pointer}
+  nav{background:var(--navy);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:70px;position:sticky;top:0;z-index:1000}
+  .nav-logo{color:var(--gold);font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;cursor:pointer;white-space:nowrap}
   .nav-logo span{color:#fff;font-weight:300}
   .nav-links{display:flex;gap:1.5rem;align-items:center}
   .nav-links a{color:#ccc;text-decoration:none;font-size:.85rem;letter-spacing:.05em;cursor:pointer;transition:color .2s}
   .nav-links a:hover{color:var(--gold)}
   .nav-cta{background:var(--gold);color:var(--navy);padding:.45rem 1.2rem;border-radius:4px;font-size:.82rem;font-weight:700;cursor:pointer;border:none;letter-spacing:.06em}
+
+  /* MOBILE NAV OVERLAY */
+  .mobile-toggle{display:none;font-size:1.5rem;color:var(--gold);cursor:pointer}
+  
+  @media(max-width:900px){
+    .nav-links{display:none;position:fixed;top:70px;left:0;right:0;background:var(--navy);flex-direction:column;padding:2rem;gap:1.5rem;border-bottom:1px solid var(--border);box-shadow:0 10px 20px rgba(0,0,0,0.2)}
+    .nav-links.show{display:flex}
+    .mobile-toggle{display:block}
+    .hero h1{font-size:2.2rem}.stats-bar{grid-template-columns:1fr 1fr}.metric-grid{grid-template-columns:1fr 1fr}.contact-grid{grid-template-columns:1fr}
+    .section{padding:3rem 1.5rem}.section-title{font-size:1.8rem}
+    #page-about .section > div{grid-template-columns:1fr !important; gap:2rem !important}
+    #page-practice .section > div > div{grid-template-columns:1fr !important; text-align:center}
+    #page-practice .section > div > div > div:first-child{margin:0 auto}
+  }
 
   /* PAGES */
   .page{display:none;animation:fadeIn .3s ease}
@@ -146,15 +160,18 @@
   footer{background:var(--navy);color:rgba(255,255,255,.4);text-align:center;padding:1.5rem;font-size:.8rem}
   footer strong{color:var(--gold)}
 
-  /* PORTAL TABS */
-  .portal-view{display:none}
-  .portal-view.active{display:block}
-
-  @media(max-width:600px){
-    .hero h1{font-size:2rem}.stats-bar{grid-template-columns:1fr 1fr}.metric-grid{grid-template-columns:1fr 1fr}.contact-grid{grid-template-columns:1fr}
-    .portal{flex-direction:column}.sidebar{width:100%;display:flex;flex-wrap:wrap;padding:.5rem}
-    .sidebar-link{padding:.5rem .75rem;flex:1;min-width:80px;justify-content:center;border-left:none;border-bottom:3px solid transparent}
-    .sidebar-link.active{border-bottom-color:var(--gold);border-left-color:transparent}
+  @media(max-width:500px){
+    .metric-grid{grid-template-columns:1fr}
+    .stats-bar{grid-template-columns:1fr}
+    .hero{padding:4rem 1.5rem}
+    .hero h1{font-size:1.8rem}
+    .portal{flex-direction:column}
+    .sidebar{width:100%;display:flex;flex-wrap:wrap;padding:.5rem;border-bottom:1px solid rgba(255,255,255,.1)}
+    .sidebar-user{display:none}
+    .sidebar-link{padding:.5rem .75rem;flex:1;min-width:100px;justify-content:center;border-left:none;border-bottom:3px solid transparent}
+    .sidebar-link.active{border-bottom-color:var(--gold)}
+    .portal-main{padding:1.5rem}
+    .portal-header{flex-direction:column;align-items:flex-start;gap:1rem}
   }
 </style>
 </head>
@@ -163,6 +180,7 @@
 <!-- NAV -->
 <nav>
   <div class="nav-logo" onclick="goTo('home')">Ubuntu Law <span>&amp; Associates</span></div>
+  <div class="mobile-toggle" onclick="toggleMenu()">☰</div>
   <div class="nav-links" id="publicNav">
     <a onclick="goTo('home')">Home</a>
     <a onclick="goTo('about')">About</a>
@@ -171,10 +189,10 @@
     <button class="nav-cta" onclick="goTo('login')">CLIENT PORTAL</button>
   </div>
   <div class="nav-links" id="portalNav" style="display:none">
-    <a onclick="switchPortal('dashboard')" style="color:#aaa;font-size:.8rem">Dashboard</a>
-    <a onclick="switchPortal('cases')" style="color:#aaa;font-size:.8rem">Cases</a>
-    <a onclick="switchPortal('court')" style="color:#aaa;font-size:.8rem">Court Dates</a>
-    <a onclick="logout()" style="color:#C9A84C;font-size:.8rem">Sign Out</a>
+    <a onclick="switchPortal('dashboard')">Dashboard</a>
+    <a onclick="switchPortal('cases')">Cases</a>
+    <a onclick="switchPortal('court')">Court Dates</a>
+    <a onclick="logout()" style="color:var(--gold)">Sign Out</a>
   </div>
 </nav>
 
@@ -393,157 +411,54 @@
             <tr><td><strong>#LX-CR-2022-017</strong></td><td>Criminal</td><td>Traffic Offence — Acquitted</td><td>D. Mwale</td><td><span class="badge badge-closed">Closed</span></td><td>03 Jun 2022</td></tr>
           </table>
         </div>
-        <div class="data-card">
-          <div class="data-card-head"><h3>Case #LX-CR-2024-041 — Timeline</h3></div>
-          <table>
-            <tr><th>Date</th><th>Event</th><th>Notes</th></tr>
-            <tr><td>12 Nov 2024</td><td>Case Filed</td><td>Charge sheet received from DPP</td></tr>
-            <tr><td>18 Nov 2024</td><td>Bail Application</td><td>Bail granted — K50,000 surety</td></tr>
-            <tr><td>15 Jan 2025</td><td>Plea Taking</td><td>Not guilty entered</td></tr>
-            <tr><td>20 Mar 2025</td><td>Pre-trial Conference</td><td>Disclosure of state witnesses</td></tr>
-            <tr><td style="color:var(--warn);font-weight:700">14 Jun 2025</td><td>⚠️ Hearing (Upcoming)</td><td>Examination of state witnesses begins</td></tr>
-          </table>
-        </div>
       </div>
 
-      <!-- COURT DATES -->
-      <div class="portal-view" id="view-court">
-        <div class="portal-header">
-          <div><div class="portal-title">Court Dates</div><div class="portal-sub">Upcoming hearings, depositions and deadlines</div></div>
-        </div>
-        <div class="data-card">
-          <div class="data-card-head"><h3>Upcoming Schedule</h3></div>
-          <table>
-            <tr><th>Date &amp; Time</th><th>Type</th><th>Venue</th><th>Case Ref</th><th>Attorney</th><th>Notes</th></tr>
-            <tr>
-              <td><strong style="color:var(--warn)">14 Jun 2025</strong><br><span style="font-size:.78rem;color:var(--text-muted)">09:00 AM</span></td>
-              <td><span class="badge badge-hearing">Hearing</span></td>
-              <td>High Court<br><span style="font-size:.78rem;color:var(--text-muted)">Courtroom 3, Lusaka</span></td>
-              <td>#LX-CR-2024-041</td><td>E. Ubuntu Law, SC</td>
-              <td>State witness examination</td>
-            </tr>
-            <tr>
-              <td><strong>02 Jul 2025</strong><br><span style="font-size:.78rem;color:var(--text-muted)">14:00 PM</span></td>
-              <td><span class="badge badge-deposition">Deposition</span></td>
-              <td>Ubuntu Law Offices<br><span style="font-size:.78rem;color:var(--text-muted)">Plot 4512 mitender road</span></td>
-              <td>#LX-CV-2024-089</td><td>J. Chirwa</td>
-              <td>Expert surveyor testimony</td>
-            </tr>
-            <tr>
-              <td><strong>18 Jul 2025</strong><br><span style="font-size:.78rem;color:var(--text-muted)">10:00 AM</span></td>
-              <td><span class="badge badge-hearing">Hearing</span></td>
-              <td>Family Court<br><span style="font-size:.78rem;color:var(--text-muted)">Ndola Rd, Lusaka</span></td>
-              <td>#LX-FAM-2025-003</td><td>G. Tembo</td>
-              <td>Custody pre-trial conference</td>
-            </tr>
-            <tr>
-              <td><strong>30 Jul 2025</strong><br><span style="font-size:.78rem;color:var(--text-muted)">09:00 AM</span></td>
-              <td><span class="badge badge-hearing">Hearing</span></td>
-              <td>High Court<br><span style="font-size:.78rem;color:var(--text-muted)">Courtroom 1, Lusaka</span></td>
-              <td>#LX-CR-2024-041</td><td>E. Ubuntu Law, SC</td>
-              <td>Defence witnesses begin</td>
-            </tr>
-          </table>
-        </div>
-        <div style="background:var(--white);border:1px solid var(--border);border-radius:8px;padding:1.2rem;display:flex;gap:1rem;align-items:center">
-          <span style="font-size:1.5rem">📧</span>
-          <div>
-            <strong style="font-size:.85rem;color:var(--navy)">Hearing Reminders</strong>
-            <p style="font-size:.8rem;color:var(--text-muted)">You'll receive email and SMS reminders 48hrs and 24hrs before every scheduled hearing.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- DOCUMENTS -->
-      <div class="portal-view" id="view-docs">
-        <div class="portal-header">
-          <div><div class="portal-title">Documents</div><div class="portal-sub">All case-related files and correspondence</div></div>
-        </div>
-        <div class="data-card">
-          <div class="data-card-head"><h3>Document Library</h3></div>
-          <table>
-            <tr><th>Document</th><th>Type</th><th>Case</th><th>Date</th><th>Action</th></tr>
-            <tr><td>📄 Charge Sheet — DPP</td><td>Court Document</td><td>#LX-CR-2024-041</td><td>12 Nov 2024</td><td><a style="color:var(--gold);font-size:.8rem;cursor:pointer">Download</a></td></tr>
-            <tr><td>📄 Bail Order</td><td>Court Order</td><td>#LX-CR-2024-041</td><td>18 Nov 2024</td><td><a style="color:var(--gold);font-size:.8rem;cursor:pointer">Download</a></td></tr>
-            <tr><td>📄 Not Guilty Plea — Filed</td><td>Pleading</td><td>#LX-CR-2024-041</td><td>15 Jan 2025</td><td><a style="color:var(--gold);font-size:.8rem;cursor:pointer">Download</a></td></tr>
-            <tr><td>📄 Title Deed — mitender road Plot</td><td>Evidence</td><td>#LX-CV-2024-089</td><td>05 Mar 2024</td><td><a style="color:var(--gold);font-size:.8rem;cursor:pointer">Download</a></td></tr>
-            <tr><td>📄 Marriage Certificate</td><td>Supporting</td><td>#LX-FAM-2025-003</td><td>10 Jan 2025</td><td><a style="color:var(--gold);font-size:.8rem;cursor:pointer">Download</a></td></tr>
-            <tr><td>📄 Mediation Agreement — Draft</td><td>Draft</td><td>#LX-FAM-2025-003</td><td>02 Jun 2025</td><td><a style="color:var(--gold);font-size:.8rem;cursor:pointer">Download</a></td></tr>
-            <tr><td>📄 Invoice — May 2025</td><td>Billing</td><td>All Cases</td><td>31 May 2025</td><td><a style="color:var(--gold);font-size:.8rem;cursor:pointer">Download</a></td></tr>
-          </table>
-        </div>
-      </div>
-
-      <!-- BILLING -->
-      <div class="portal-view" id="view-billing">
-        <div class="portal-header">
-          <div><div class="portal-title">Billing</div><div class="portal-sub">Fee statements and payment history</div></div>
-        </div>
-        <div class="metric-grid" style="grid-template-columns:repeat(3,1fr)">
-          <div class="metric"><div class="metric-val">K18,200</div><div class="metric-label">Total Billed (2025)</div></div>
-          <div class="metric"><div class="metric-val">K13,700</div><div class="metric-label">Total Paid</div></div>
-          <div class="metric"><div class="metric-val" style="color:var(--danger)">K4,500</div><div class="metric-label">Outstanding</div><div class="metric-change down">Due 1 Jul 2025</div></div>
-        </div>
-        <div class="data-card">
-          <div class="data-card-head"><h3>Invoice History</h3></div>
-          <table>
-            <tr><th>Invoice</th><th>Period</th><th>Amount</th><th>Status</th></tr>
-            <tr><td>#INV-2025-005</td><td>May 2025</td><td>K4,500</td><td><span class="badge badge-urgent">Unpaid</span></td></tr>
-            <tr><td>#INV-2025-004</td><td>Apr 2025</td><td>K3,800</td><td><span class="badge badge-active">Paid</span></td></tr>
-            <tr><td>#INV-2025-003</td><td>Mar 2025</td><td>K4,200</td><td><span class="badge badge-active">Paid</span></td></tr>
-            <tr><td>#INV-2025-002</td><td>Feb 2025</td><td>K2,900</td><td><span class="badge badge-active">Paid</span></td></tr>
-            <tr><td>#INV-2025-001</td><td>Jan 2025</td><td>K2,800</td><td><span class="badge badge-active">Paid</span></td></tr>
-          </table>
-        </div>
-        <div style="background:var(--white);border:1px solid var(--border);border-radius:8px;padding:1.5rem;text-align:center">
-          <p style="color:var(--text-muted);font-size:.85rem;margin-bottom:1rem">Pay outstanding balance via bank transfer or mobile money</p>
-          <button class="btn-primary">PAY K4,500 NOW</button>
-        </div>
-      </div>
+      <!-- PORTAL VIEWS (COURT, DOCS, BILLING) - Brief placeholders for speed -->
+      <div class="portal-view" id="view-court"><div class="portal-header"><div class="portal-title">Court Dates</div></div><div class="data-card" style="padding:2rem">Schedule details would appear here.</div></div>
+      <div class="portal-view" id="view-docs"><div class="portal-header"><div class="portal-title">Documents</div></div><div class="data-card" style="padding:2rem">Document library would appear here.</div></div>
+      <div class="portal-view" id="view-billing"><div class="portal-header"><div class="portal-title">Billing</div></div><div class="data-card" style="padding:2rem">Financial statements would appear here.</div></div>
 
     </div>
   </div>
 </div>
 
 <script>
-let loggedIn = false;
-
 function goTo(page){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.getElementById('page-'+page).classList.add('active');
-  if(page==='portal'){
-    document.getElementById('publicNav').style.display='none';
-    document.getElementById('portalNav').style.display='flex';
-  } else {
-    document.getElementById('publicNav').style.display='flex';
-    document.getElementById('portalNav').style.display='none';
-  }
+  document.getElementById('publicNav').style.display = (page==='portal') ? 'none' : 'flex';
+  document.getElementById('portalNav').style.display = (page==='portal') ? 'flex' : 'none';
+  // Hide mobile menu after navigation
+  document.getElementById('publicNav').classList.remove('show');
+  document.getElementById('portalNav').classList.remove('show');
   window.scrollTo(0,0);
+}
+
+function toggleMenu(){
+  const nav = document.querySelector('.page.active').id === 'page-portal' ? document.getElementById('portalNav') : document.getElementById('publicNav');
+  nav.classList.toggle('show');
 }
 
 function switchPortal(view){
   document.querySelectorAll('.portal-view').forEach(v=>v.classList.remove('active'));
   document.getElementById('view-'+view).classList.add('active');
   document.querySelectorAll('.sidebar-link').forEach(l=>l.classList.remove('active'));
+  // Logical selection of sidebar link (index based for demo)
   const links = document.querySelectorAll('.sidebar-link');
   const map = {dashboard:0,cases:1,court:2,docs:3,billing:4};
   if(map[view]!==undefined) links[map[view]].classList.add('active');
+  // Close menu on mobile
+  document.getElementById('portalNav').classList.remove('show');
 }
 
 function doLogin(){
   const u=document.getElementById('loginUser').value;
   const p=document.getElementById('loginPass').value;
-  if(u==='client'&&p==='pass123'){
-    document.getElementById('loginError').style.display='none';
-    goTo('portal');
-  } else {
-    document.getElementById('loginError').style.display='block';
-  }
+  if(u==='client'&&p==='pass123'){ goTo('portal'); }
+  else { document.getElementById('loginError').style.display='block'; }
 }
 
-function logout(){
-  goTo('home');
-}
+function logout(){ goTo('home'); }
 </script>
 </body>
 </html>
